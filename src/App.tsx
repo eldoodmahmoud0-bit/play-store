@@ -99,7 +99,12 @@ function loadAdminConfig(): AdminConfig {
             ? parsed.gameOverrides
             : {},
         qrItems: Array.isArray(parsed.qrItems) && parsed.qrItems.length > 0
-          ? parsed.qrItems
+          ? parsed.qrItems.map((item) => {
+              const def = DEFAULT_ADMIN_CONFIG.qrItems.find(
+                (d) => d.code.toUpperCase() === item.code.toUpperCase()
+              );
+              return def?.imagePath ? { ...item, imagePath: def.imagePath } : item;
+            })
           : DEFAULT_ADMIN_CONFIG.qrItems,
       };
     }

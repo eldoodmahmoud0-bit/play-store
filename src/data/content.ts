@@ -27,6 +27,12 @@ export const DEPT_CANNED_IMG = '/src/assets/images/dept_canned_goods_17976838293
 export const DEPT_BULK_IMG = '/src/assets/images/dept_bulk_grocery_1797683829567.jpg';
 export const DEPT_PACKAGED_IMG = '/src/assets/images/dept_packaged_grocery_1797683830101.jpg';
 export const DEPT_SPICES_IMG = '/src/assets/images/dept_spices_herbs_1797683830481.jpg';
+export const DEPT_FRESH_MEAT_IMG = '/src/assets/images/dept_fresh_butchery_1797684008169.jpg';
+export const DEPT_FROZEN_MEAT_IMG = '/src/assets/images/dept_frozen_meat_1797684008159.jpg';
+export const DEPT_APPAREL_IMG = '/src/assets/images/dept_apparel_1797684011685.jpg';
+export const DEPT_FROZEN_FOODS_IMG = '/src/assets/images/dept_frozen_foods_1797684009343.jpg';
+export const DEPT_BEAUTY_IMG = '/src/assets/images/dept_beauty_care_1797684010160.jpg';
+export const DEPT_BAKERY_IMG = '/src/assets/images/dept_bakery_1797684009953.jpg';
 
 export const LEVELS: LevelInfo[] = [
   {
@@ -140,6 +146,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'الجزارة البلدي', en: 'Fresh Butchery' },
     points: 20,
     clue: { ar: 'ثلاجة اللحوم الطازجة البلدية المبردة', en: 'Fresh local meat counter and chilled cuts' },
+    imagePath: DEPT_FRESH_MEAT_IMG,
     active: true,
   },
   {
@@ -149,6 +156,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'الجزارة المجمدة', en: 'Frozen Meat' },
     points: 20,
     clue: { ar: 'قسم اللحوم والدواجن المجمدة والمحفوظة', en: 'Frozen meat and poultry freezers' },
+    imagePath: DEPT_FROZEN_MEAT_IMG,
     active: true,
   },
   {
@@ -168,6 +176,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'الملابس', en: 'Apparel' },
     points: 15,
     clue: { ar: 'قسم الملابس القطنية والكاجوال للأسرة', en: 'Casual clothing and essentials for the family' },
+    imagePath: DEPT_APPAREL_IMG,
     active: true,
   },
   {
@@ -177,6 +186,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'المجمدات', en: 'Frozen Foods' },
     points: 15,
     clue: { ar: 'ثلاجات الخضروات المجمدة والبطاطس والمعجنات', en: 'Frozen vegetables, fries, and ready-to-bake items' },
+    imagePath: DEPT_FROZEN_FOODS_IMG,
     active: true,
   },
   {
@@ -186,6 +196,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'التجميل', en: 'Beauty & Care' },
     points: 15,
     clue: { ar: 'قسم العناية بالبشرة والشعر ومستحضرات التجميل', en: 'Skincare, haircare, and personal beauty products' },
+    imagePath: DEPT_BEAUTY_IMG,
     active: true,
   },
   {
@@ -195,6 +206,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'المخبوزات', en: 'Bakery' },
     points: 15,
     clue: { ar: 'ركن الخبز الطازج والمعجنات والحلويات اليومية', en: 'Fresh daily bread, pastries, and baked goods' },
+    imagePath: DEPT_BAKERY_IMG,
     active: true,
   },
   {
