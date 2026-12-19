@@ -99,12 +99,22 @@ function loadAdminConfig(): AdminConfig {
             ? parsed.gameOverrides
             : {},
         qrItems: Array.isArray(parsed.qrItems) && parsed.qrItems.length > 0
-          ? parsed.qrItems.map((item) => {
-              const def = DEFAULT_ADMIN_CONFIG.qrItems.find(
-                (d) => d.code.toUpperCase() === item.code.toUpperCase()
-              );
-              return def?.imagePath ? { ...item, imagePath: def.imagePath } : item;
-            })
+          ? parsed.qrItems
+              .filter(
+                (item) =>
+                  item &&
+                  typeof item.code === 'string' &&
+                  item.title &&
+                  typeof item.title.ar === 'string' &&
+                  item.clue &&
+                  typeof item.clue.ar === 'string'
+              )
+              .map((item) => {
+                const def = DEFAULT_ADMIN_CONFIG.qrItems.find(
+                  (d) => d.code.toUpperCase() === item.code.toUpperCase()
+                );
+                return def?.imagePath ? { ...item, imagePath: def.imagePath } : item;
+              })
           : DEFAULT_ADMIN_CONFIG.qrItems,
       };
     }

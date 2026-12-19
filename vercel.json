@@ -3,10 +3,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    {
-      "source": "/((?!api/|assets/|src/assets/|manifest\\.json|sw\\.js|logo\\.png|apple-touch-icon\\.png|pwa-.*\\.png).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/(.*)", "destination": "/index.html" }
   ],
   "headers": [
     {
