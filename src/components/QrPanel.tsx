@@ -3,6 +3,7 @@ import { QrCode, Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { Language, QrItem } from '../types';
 import { UI_COPY } from '../data/content';
 import { BarcodeGraphic } from './BarcodeGraphic';
+import { DepartmentVisual } from './DepartmentVisual';
 
 interface QrPanelProps {
   qrItems: QrItem[];
@@ -75,7 +76,7 @@ export function QrPanel({ qrItems, doneQR, lang, onVerify }: QrPanelProps) {
         </button>
 
         {showCodes && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 pt-3 animate-fade-up">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-3 animate-fade-up">
             {activeItems.map((item, idx) => {
               const isClaimed = doneQR.includes(item.code);
               return (
@@ -83,39 +84,59 @@ export function QrPanel({ qrItems, doneQR, lang, onVerify }: QrPanelProps) {
                   key={item.code}
                   type="button"
                   onClick={() => onVerify(item.code)}
-                  className={`p-3.5 rounded-xl border text-start transition-colors cursor-pointer flex items-center justify-between gap-3 ${
+                  className={`group rounded-2xl border text-start transition-colors overflow-hidden cursor-pointer flex flex-col ${
                     isClaimed
                       ? 'bg-[#F8FAFC] border-[#D5E6E3] text-[#64748B]'
-                      : 'bg-[#E0F5F1]/45 border-[#0A8378]/25 hover:border-[#0A8378] text-[#0F2A27]'
+                      : 'bg-white border-[#D5E6E3] hover:border-[#0A8378] text-[#0F2A27] shadow-[0_2px_10px_rgba(15,42,39,0.03)]'
                   }`}
                 >
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex items-center gap-1.5 text-xs text-[#45625E] tabular-nums">
-                      <span className="font-mono font-bold text-[#0A8378]">
-                        {String(idx + 1).padStart(2, '0')}
+                  {/* Matching Department Image or Tailored Icon Tile */}
+                  <div className="relative w-full aspect-[16/9]">
+                    <DepartmentVisual
+                      item={item}
+                      alt={item.title[lang]}
+                      className={`w-full h-full ${isClaimed ? 'opacity-70' : ''}`}
+                    />
+                    <span
+                      className={`absolute top-2.5 w-7 h-7 rounded-lg bg-[#0F2A27]/80 text-white text-xs font-mono font-bold flex items-center justify-center ${
+                        lang === 'ar' ? 'right-2.5' : 'left-2.5'
+                      }`}
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    {isClaimed && (
+                      <span
+                        className={`absolute top-2.5 px-2.5 py-1 rounded-lg bg-[#15803D] text-white text-[11px] font-bold inline-flex items-center gap-1 ${
+                          lang === 'ar' ? 'left-2.5' : 'right-2.5'
+                        }`}
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                        {UI_COPY.qr.claimed[lang]}
                       </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="font-mono">{item.code}</span>
-                    </div>
-                    <div className="text-sm font-bold truncate">{item.title[lang]}</div>
-                    <div className="text-[11px] text-[#64748B] truncate">
-                      {lang === 'ar' ? item.title.en : item.title.ar}
-                    </div>
-                    <div className="text-xs font-bold pt-0.5">
-                      {isClaimed ? (
-                        <span className="text-[#15803D] inline-flex items-center gap-1">
-                          <Check className="w-3.5 h-3.5" />
-                          {UI_COPY.qr.claimed[lang]}
-                        </span>
-                      ) : (
-                        <span className="font-mono text-[#0A8378]">
-                          +{item.points} {UI_COPY.game.ptsLabel[lang]}
-                        </span>
-                      )}
-                    </div>
+                    )}
                   </div>
-                  <div className="shrink-0 hidden sm:block">
-                    <BarcodeGraphic code={item.code} compact />
+
+                  {/* Department Details & Compact Barcode */}
+                  <div className="p-3.5 flex items-center justify-between gap-3 w-full">
+                    <div className="space-y-0.5 min-w-0">
+                      <div className="text-[11px] font-mono text-[#45625E]">{item.code}</div>
+                      <div className="text-sm font-extrabold truncate">{item.title[lang]}</div>
+                      <div className="text-[11px] text-[#64748B] truncate">
+                        {lang === 'ar' ? item.title.en : item.title.ar}
+                      </div>
+                      <div className="text-xs font-bold pt-0.5">
+                        {isClaimed ? (
+                          <span className="text-[#15803D]">{UI_COPY.qr.claimed[lang]}</span>
+                        ) : (
+                          <span className="font-mono text-[#0A8378]">
+                            +{item.points} {UI_COPY.game.ptsLabel[lang]}
+                          </span>
+                        )}
+                      </div>
+                    </div>
+                    <div className="shrink-0">
+                      <BarcodeGraphic code={item.code} compact />
+                    </div>
                   </div>
                 </button>
               );

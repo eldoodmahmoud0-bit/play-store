@@ -37,6 +37,7 @@ import { AppLogo } from './AppLogo';
 import { MusicManager } from './MusicManager';
 import { OrgStructure } from './OrgStructure';
 import { ProjectBriefCard } from './ProjectBriefCard';
+import { DepartmentVisual } from './DepartmentVisual';
 
 type AdminTab = 'overview' | 'players' | 'games' | 'barcodes' | 'music' | 'structure' | 'project' | 'settings';
 
@@ -623,14 +624,21 @@ export function AdminDashboard({
                     isActive ? 'border-[#D5E6E3]' : 'border-[#D5E6E3] opacity-60'
                   }`}
                 >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <BarcodeGraphic code={item.code} compact />
+                  <div className="flex items-center gap-3.5 min-w-0">
+                    <DepartmentVisual
+                      item={item}
+                      alt={item.title[lang]}
+                      className="w-16 h-12 rounded-xl shrink-0 border border-[#D5E6E3]"
+                    />
+                    <div className="hidden sm:block shrink-0">
+                      <BarcodeGraphic code={item.code} compact />
+                    </div>
                     <div className="space-y-1 min-w-0">
                       <div className="font-bold text-[#0F2A27] truncate">
                         {item.title[lang]}
                       </div>
                       <div className="text-xs text-[#45625E] tabular-nums truncate">
-                        {item.aisle} · +{item.points} {lang === 'ar' ? 'نقطة' : 'pts'} ·{' '}
+                        {item.code} · {item.aisle} · +{item.points} {lang === 'ar' ? 'نقطة' : 'pts'} ·{' '}
                         {item.clue[lang]}
                       </div>
                     </div>

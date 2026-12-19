@@ -1,11 +1,13 @@
-const CACHE_NAME = 'play-store-pwa-v1';
+const CACHE_NAME = 'play-store-pwa-v2';
 const CORE_ASSETS = [
   '/',
+  '/index.html',
   '/manifest.json',
   '/logo.png',
   '/apple-touch-icon.png',
   '/pwa-192x192.png',
   '/pwa-512x512.png',
+  '/pwa-maskable-512x512.png',
 ];
 
 self.addEventListener('install', (event) => {

@@ -87,8 +87,8 @@ export function BarcodeStepGate({
         <div className="md:col-span-5 space-y-4">
           <div className="rounded-2xl overflow-hidden aspect-[4/3] bg-[#E0F5F1]">
             <ImageWithFallback
-              src={game.imagePath}
-              alt={lang === 'ar' ? game.titleAr : game.titleEn}
+              src={qrItem.imagePath || game.imagePath}
+              alt={qrItem.title[lang]}
               className="w-full h-full object-cover"
               fallbackBg="#E0F5F1"
             />

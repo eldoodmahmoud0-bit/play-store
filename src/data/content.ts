@@ -20,6 +20,14 @@ export const GAME_MEMORY_IMG = '/src/assets/images/game_memory_cards_17976812920
 export const GAME_BASKET_IMG = '/src/assets/images/game_meal_basket_1797681293805.jpg';
 export const GAME_HOME_GRID_IMG = '/src/assets/images/zone_home_games_1797680818434.jpg';
 
+// Exact Department Photos
+export const DEPT_PAPER_IMG = '/src/assets/images/dept_paper_goods_1797683828303.jpg';
+export const DEPT_DETERGENTS_IMG = '/src/assets/images/dept_detergents_1797683828849.jpg';
+export const DEPT_CANNED_IMG = '/src/assets/images/dept_canned_goods_1797683829325.jpg';
+export const DEPT_BULK_IMG = '/src/assets/images/dept_bulk_grocery_1797683829567.jpg';
+export const DEPT_PACKAGED_IMG = '/src/assets/images/dept_packaged_grocery_1797683830101.jpg';
+export const DEPT_SPICES_IMG = '/src/assets/images/dept_spices_herbs_1797683830481.jpg';
+
 export const LEVELS: LevelInfo[] = [
   {
     id: 'beginner',
@@ -82,6 +90,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'الورقيات', en: 'Paper Goods' },
     points: 15,
     clue: { ar: 'قسم المناديل الورقية ورولات المطبخ والحمام', en: 'Tissues, kitchen rolls, and paper supplies' },
+    imagePath: DEPT_PAPER_IMG,
     active: true,
   },
   {
@@ -91,6 +100,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'المنظفات', en: 'Detergents' },
     points: 15,
     clue: { ar: 'قسم مساحيق الغسيل ومطهرات الأرضيات والصحون', en: 'Laundry detergents, surface cleaners, and dish soap' },
+    imagePath: DEPT_DETERGENTS_IMG,
     active: true,
   },
   {
@@ -100,6 +110,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'المعلبات', en: 'Canned Goods' },
     points: 15,
     clue: { ar: 'قسم الفول والتونة والصلصة والخضروات المعلبة', en: 'Canned beans, tuna, sauces, and pantry jars' },
+    imagePath: DEPT_CANNED_IMG,
     active: true,
   },
   {
@@ -109,6 +120,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'البقالة بالوزن', en: 'Bulk Grocery' },
     points: 20,
     clue: { ar: 'ركن الحبوب والبقوليات والأجبان والزيتون بالوزن', en: 'Loose grains, legumes, cheese, and deli items by weight' },
+    imagePath: DEPT_BULK_IMG,
     active: true,
   },
   {
@@ -118,6 +130,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'البقالة المعبأة', en: 'Packaged Grocery' },
     points: 15,
     clue: { ar: 'قسم الأرز والمكرونة والزيت والسكر المعبأ', en: 'Packaged rice, pasta, cooking oils, and sugar' },
+    imagePath: DEPT_PACKAGED_IMG,
     active: true,
   },
   {
@@ -145,6 +158,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'العطارة', en: 'Spices & Herbs' },
     points: 15,
     clue: { ar: 'ركن البهارات والتوابل والأعشاب الطبيعية', en: 'Spices, seasonings, and natural dried herbs' },
+    imagePath: DEPT_SPICES_IMG,
     active: true,
   },
   {
@@ -190,6 +204,7 @@ export const QR_ITEMS: QrItem[] = [
     department: { ar: 'الخضروات والفاكهة', en: 'Fruits & Vegetables' },
     points: 20,
     clue: { ar: 'صناديق الخضروات والفاكهة الطازجة اليومية', en: 'Fresh daily crates of fruits and vegetables' },
+    imagePath: BRANCH_PRODUCE_IMG,
     active: true,
   },
   {
@@ -279,7 +294,7 @@ export const ZONES: ZoneMeta[] = [
 ];
 
 export const GAMES: GameMeta[] = [
-  // Zone 1: Branch QR — 100% Supermarket Branch Photos
+  // Zone 1: Branch QR — Exact Matching Department Photos
   {
     id: 'find-the-product',
     zoneId: 'qr',
@@ -289,7 +304,7 @@ export const GAMES: GameMeta[] = [
     maxPoints: 30,
     durationMin: 2,
     iconKey: 'search',
-    imagePath: GAME_DAIRY_IMG,
+    imagePath: DEPT_PAPER_IMG,
     linkedQrCode: 'QR-G01-01',
   },
   {
@@ -301,10 +316,10 @@ export const GAMES: GameMeta[] = [
     maxPoints: 30,
     durationMin: 2,
     iconKey: 'compass',
-    imagePath: BRANCH_AISLE_IMG,
+    imagePath: DEPT_DETERGENTS_IMG,
     linkedQrCode: 'QR-G02-01',
   },
-  // Zone 2: Smart Shopping (In-Store) — 100% Supermarket Branch Photos
+  // Zone 2: Smart Shopping (In-Store) — Exact Matching Department Photos
   {
     id: 'match-the-category',
     zoneId: 'smart',
@@ -314,7 +329,7 @@ export const GAMES: GameMeta[] = [
     maxPoints: 25,
     durationMin: 2,
     iconKey: 'layers',
-    imagePath: BRANCH_PRODUCE_IMG,
+    imagePath: DEPT_CANNED_IMG,
     linkedQrCode: 'QR-G03-01',
   },
   {
@@ -326,7 +341,7 @@ export const GAMES: GameMeta[] = [
     maxPoints: 35,
     durationMin: 3,
     iconKey: 'shopping-cart',
-    imagePath: HERO_IMAGE,
+    imagePath: DEPT_BULK_IMG,
     linkedQrCode: 'QR-G04-01',
   },
   {
@@ -338,7 +353,7 @@ export const GAMES: GameMeta[] = [
     maxPoints: 30,
     durationMin: 2,
     iconKey: 'tag',
-    imagePath: BRANCH_PRICE_IMG,
+    imagePath: DEPT_PACKAGED_IMG,
     linkedQrCode: 'QR-G05-01',
   },
   {
@@ -350,7 +365,7 @@ export const GAMES: GameMeta[] = [
     maxPoints: 30,
     durationMin: 3,
     iconKey: 'grid',
-    imagePath: GAME_SHELF_IMG,
+    imagePath: DEPT_SPICES_IMG,
     linkedQrCode: 'QR-G08-01',
   },
   {
@@ -362,7 +377,7 @@ export const GAMES: GameMeta[] = [
     maxPoints: 25,
     durationMin: 2,
     iconKey: 'calendar',
-    imagePath: GAME_PRICE_IMG,
+    imagePath: BRANCH_PRODUCE_IMG,
     linkedQrCode: 'QR-G13-01',
   },
   // Zone 3: Home Zone — 100% Cozy Home Interior & Kitchen Photos

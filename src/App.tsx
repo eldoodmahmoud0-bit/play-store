@@ -41,8 +41,8 @@ import { AppLogo } from './components/AppLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
 
 const STATE_KEY = 'play_store_app_state_v2';
-const ADMIN_KEY = 'play_store_admin_config_v3';
-const PREV_ADMIN_KEY = 'play_store_admin_config_v2';
+const ADMIN_KEY = 'play_store_admin_config_v4';
+const PREV_ADMIN_KEYS = ['play_store_admin_config_v3', 'play_store_admin_config_v2'];
 const PLAYERS_KEY = 'play_store_players_v2';
 
 const DEFAULT_STATE: PlayerState = {
@@ -104,31 +104,33 @@ function loadAdminConfig(): AdminConfig {
       };
     }
 
-    // One-time migration: preserve custom logo, appName, tracks, and game overrides from v2
-    // while replacing the old 6 departments with the new official 18 departments.
-    const prevRaw = window.localStorage.getItem(PREV_ADMIN_KEY);
-    if (prevRaw) {
-      const prev = JSON.parse(prevRaw) as Partial<AdminConfig>;
-      return {
-        ...DEFAULT_ADMIN_CONFIG,
-        appName: prev.appName || DEFAULT_ADMIN_CONFIG.appName,
-        logoDataUrl: prev.logoDataUrl ?? DEFAULT_ADMIN_CONFIG.logoDataUrl,
-        welcomeMessage: prev.welcomeMessage || DEFAULT_ADMIN_CONFIG.welcomeMessage,
-        requireBarcodeInBranch:
-          typeof prev.requireBarcodeInBranch === 'boolean'
-            ? prev.requireBarcodeInBranch
-            : DEFAULT_ADMIN_CONFIG.requireBarcodeInBranch,
-        autoPlayMusic:
-          typeof prev.autoPlayMusic === 'boolean'
-            ? prev.autoPlayMusic
-            : DEFAULT_ADMIN_CONFIG.autoPlayMusic,
-        tracks: Array.isArray(prev.tracks) ? prev.tracks : DEFAULT_ADMIN_CONFIG.tracks,
-        gameOverrides:
-          prev.gameOverrides && typeof prev.gameOverrides === 'object'
-            ? prev.gameOverrides
-            : {},
-        qrItems: DEFAULT_ADMIN_CONFIG.qrItems,
-      };
+    // One-time migration: preserve custom logo, appName, tracks, and game overrides
+    // while refreshing the 18 official departments with their matching images.
+    for (const prevKey of PREV_ADMIN_KEYS) {
+      const prevRaw = window.localStorage.getItem(prevKey);
+      if (prevRaw) {
+        const prev = JSON.parse(prevRaw) as Partial<AdminConfig>;
+        return {
+          ...DEFAULT_ADMIN_CONFIG,
+          appName: prev.appName || DEFAULT_ADMIN_CONFIG.appName,
+          logoDataUrl: prev.logoDataUrl ?? DEFAULT_ADMIN_CONFIG.logoDataUrl,
+          welcomeMessage: prev.welcomeMessage || DEFAULT_ADMIN_CONFIG.welcomeMessage,
+          requireBarcodeInBranch:
+            typeof prev.requireBarcodeInBranch === 'boolean'
+              ? prev.requireBarcodeInBranch
+              : DEFAULT_ADMIN_CONFIG.requireBarcodeInBranch,
+          autoPlayMusic:
+            typeof prev.autoPlayMusic === 'boolean'
+              ? prev.autoPlayMusic
+              : DEFAULT_ADMIN_CONFIG.autoPlayMusic,
+          tracks: Array.isArray(prev.tracks) ? prev.tracks : DEFAULT_ADMIN_CONFIG.tracks,
+          gameOverrides:
+            prev.gameOverrides && typeof prev.gameOverrides === 'object'
+              ? prev.gameOverrides
+              : {},
+          qrItems: DEFAULT_ADMIN_CONFIG.qrItems,
+        };
+      }
     }
 
     return DEFAULT_ADMIN_CONFIG;

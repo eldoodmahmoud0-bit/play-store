@@ -30,6 +30,7 @@ export interface QrItem {
   department: LocalizedText;
   points: number;
   clue: LocalizedText;
+  imagePath?: string;
   active?: boolean;
 }
 
