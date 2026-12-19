@@ -1,0 +1,6 @@
+{
+  "name": "PLAY STORE",
+  "description": "PLAY STORE — SHOP • PLAY • LEARN • EARN. Interactive bilingual supermarket shopping games, QR rewards, and smart shopping challenges.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
