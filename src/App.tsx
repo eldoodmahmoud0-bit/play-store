@@ -42,7 +42,7 @@ import { PWAInstallButton } from './components/PWAInstallButton';
 import { MaintenanceScreen } from './components/MaintenanceScreen';
 
 // Set to false to reopen the full PLAY STORE application.
-const MAINTENANCE_MODE = true;
+const MAINTENANCE_MODE = false;
 
 const STATE_KEY = 'play_store_app_state_v2';
 const ADMIN_KEY = 'play_store_admin_config_v4';
