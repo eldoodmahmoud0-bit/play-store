@@ -506,8 +506,8 @@ export const UI_COPY = {
     en: 'Reviewed by software specialists',
   },
   footerCopyright: {
-    ar: '© شركة Smartek / Mahmoud 2027 — جميع الحقوق محفوظة',
-    en: '© Smartek / Mahmoud 2027 — All rights reserved',
+    ar: '© شركة Smartek / Mahmoud 2027 — بالتعاون مع شركة البنك الأهلي — جميع الحقوق محفوظة',
+    en: '© Smartek / Mahmoud 2027 — In collaboration with National Bank — All rights reserved',
   },
   nav: {
     homeEntry: { ar: 'البداية', en: 'Start' },

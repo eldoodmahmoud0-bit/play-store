@@ -17,7 +17,8 @@ import { Language } from '../types';
 export const PROJECT_BRIEF_DATA = {
   project: 'PLAY STORE',
   slogan: 'SHOP • PLAY • LEARN • EARN',
-  copyright: '© شركة Smartek / Mahmoud 2027 — جميع الحقوق محفوظة',
+  copyright:
+    '© شركة Smartek / Mahmoud 2027 — بالتعاون مع شركة البنك الأهلي — جميع الحقوق محفوظة',
   review_status: 'تم مراجعة التطبيق من قبل مختصين في مجال البرمجة',
   summary:
     'تطبيق تفاعلي (فرع ومنزل) يضم 13 لعبة في 3 مربعات و18 قسمًا بـ QR مع مساعد سياقي وموسيقى هادئة ولوحة إدارة.',
