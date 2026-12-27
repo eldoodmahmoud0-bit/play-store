@@ -39,6 +39,10 @@ import { PointsScreen } from './components/PointsScreen';
 import { PlayBot } from './components/PlayBot';
 import { AppLogo } from './components/AppLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
+import { MaintenanceScreen } from './components/MaintenanceScreen';
+
+// Set to false to reopen the full PLAY STORE application.
+const MAINTENANCE_MODE = true;
 
 const STATE_KEY = 'play_store_app_state_v2';
 const ADMIN_KEY = 'play_store_admin_config_v4';
@@ -166,6 +170,13 @@ function loadPlayers(): PlayerRecord[] {
 }
 
 export default function App() {
+  if (MAINTENANCE_MODE) {
+    return <MaintenanceScreen />;
+  }
+  return <PlayStoreFullApp />;
+}
+
+function PlayStoreFullApp() {
   const [player, setPlayer] = useState<PlayerState>(() => loadState());
   const [adminConfig, setAdminConfig] = useState<AdminConfig>(() => loadAdminConfig());
   const [players, setPlayers] = useState<PlayerRecord[]>(() => loadPlayers());

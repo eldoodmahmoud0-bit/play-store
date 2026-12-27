@@ -171,8 +171,8 @@ export function OrgStructure({
           </h3>
           <p className="text-xs sm:text-sm text-white/85 font-medium" dir="auto">
             {lang === 'ar'
-              ? 'Team Leader & Technical Development — الحقوق © 2026'
-              : 'Team Leader & Technical Development — Copyright © 2026'}
+              ? 'Team Leader & Technical Development — © شركة Smartek / Mahmoud 2027'
+              : 'Team Leader & Technical Development — © Smartek / Mahmoud 2027'}
           </p>
         </div>
 

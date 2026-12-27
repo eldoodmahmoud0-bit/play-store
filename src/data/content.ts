@@ -506,8 +506,8 @@ export const UI_COPY = {
     en: 'Reviewed by software specialists',
   },
   footerCopyright: {
-    ar: '© 2027 PLAY STORE — بالتعاون مع شركة Smartek — جميع الحقوق محفوظة',
-    en: '© 2027 PLAY STORE — In collaboration with Smartek — All rights reserved',
+    ar: '© شركة Smartek / Mahmoud 2027 — جميع الحقوق محفوظة',
+    en: '© Smartek / Mahmoud 2027 — All rights reserved',
   },
   nav: {
     homeEntry: { ar: 'البداية', en: 'Start' },
