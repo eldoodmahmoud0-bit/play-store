@@ -22,13 +22,13 @@ export function AppLogo({
       ? 'w-11 h-11 rounded-xl'
       : 'w-9 h-9 rounded-lg';
 
-  const imgSrc = logoDataUrl || (!defaultFailed ? '/logo.png' : null);
+  const imgSrc = logoDataUrl || (!defaultFailed ? './logo.png' : null);
 
   if (imgSrc) {
     return (
       <div
-        className={`${dims} overflow-hidden flex items-center justify-center shrink-0 ${
-          logoDataUrl ? 'bg-white border border-[#D5E6E3] p-0.5' : 'bg-[#0A8378]'
+        className={`${dims} overflow-hidden flex items-center justify-center shrink-0 bg-[#FBF1F0] border border-[#E6D9D8] ${
+          logoDataUrl ? 'p-0.5' : ''
         } ${className}`}
       >
         <img
