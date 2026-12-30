@@ -17,6 +17,7 @@ import {
   Music,
   Network,
   FileJson,
+  Lock,
 } from 'lucide-react';
 import {
   AdminConfig,
@@ -49,6 +50,7 @@ interface AdminDashboardProps {
   onResetPlayer: (playerId: string) => void;
   onDeletePlayer: (playerId: string) => void;
   onBackToApp: () => void;
+  onLock?: () => void;
   onToast: (text: string, tone?: 'success' | 'info' | 'warning' | 'error') => void;
 }
 
@@ -60,6 +62,7 @@ export function AdminDashboard({
   onResetPlayer,
   onDeletePlayer,
   onBackToApp,
+  onLock,
   onToast,
 }: AdminDashboardProps) {
   const [tab, setTab] = useState<AdminTab>('overview');
@@ -266,14 +269,26 @@ export function AdminDashboard({
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={onBackToApp}
-          className="h-10 px-4 rounded-xl bg-[#E0F5F1] hover:bg-[#C6ECE5] text-[#0A8378] text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
-        >
-          <BackIcon className="w-4 h-4" />
-          <span>{lang === 'ar' ? 'العودة للتطبيق' : 'Back to App'}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {onLock && (
+            <button
+              type="button"
+              onClick={onLock}
+              className="h-10 px-4 rounded-xl bg-white border border-[#D5E6E3] hover:border-[#BE123C] hover:text-[#BE123C] text-[#45625E] text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+            >
+              <Lock className="w-4 h-4" />
+              <span>{lang === 'ar' ? 'قفل الإعدادات' : 'Lock'}</span>
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onBackToApp}
+            className="h-10 px-4 rounded-xl bg-[#E0F5F1] hover:bg-[#C6ECE5] text-[#0A8378] text-sm font-bold inline-flex items-center gap-2 whitespace-nowrap cursor-pointer"
+          >
+            <BackIcon className="w-4 h-4" />
+            <span>{lang === 'ar' ? 'العودة للتطبيق' : 'Back to App'}</span>
+          </button>
+        </div>
       </div>
 
       {/* Tabs */}

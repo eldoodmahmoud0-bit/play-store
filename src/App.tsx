@@ -40,6 +40,7 @@ import { PlayBot } from './components/PlayBot';
 import { AppLogo } from './components/AppLogo';
 import { PWAInstallButton } from './components/PWAInstallButton';
 import { MaintenanceScreen } from './components/MaintenanceScreen';
+import { AdminPasswordGate } from './components/AdminPasswordGate';
 
 // Set to false to reopen the full PLAY STORE application.
 const MAINTENANCE_MODE = false;
@@ -188,9 +189,16 @@ function PlayStoreFullApp() {
   const [activeGameId, setActiveGameId] = useState<GameId | null>(null);
   const [barcodeGateForId, setBarcodeGateForId] = useState<GameId | null>(null);
   const [confirmingReset, setConfirmingReset] = useState(false);
+  const [adminUnlocked, setAdminUnlocked] = useState(false);
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
   const lang: Language = player.lang;
+
+  useEffect(() => {
+    if (screen !== 'admin' && adminUnlocked) {
+      setAdminUnlocked(false);
+    }
+  }, [screen, adminUnlocked]);
 
   useEffect(() => {
     document.documentElement.lang = lang;
@@ -718,7 +726,17 @@ function PlayStoreFullApp() {
           />
         )}
 
-        {screen === 'admin' && (
+        {screen === 'admin' && !adminUnlocked && (
+          <AdminPasswordGate
+            lang={lang}
+            sound={player.sound}
+            onUnlock={() => setAdminUnlocked(true)}
+            onBack={() => setScreen(player.loggedIn ? 'play' : 'entry')}
+            onToast={pushToast}
+          />
+        )}
+
+        {screen === 'admin' && adminUnlocked && (
           <AdminDashboard
             lang={lang}
             config={adminConfig}
@@ -726,7 +744,17 @@ function PlayStoreFullApp() {
             onUpdateConfig={setAdminConfig}
             onResetPlayer={handleAdminResetPlayer}
             onDeletePlayer={handleAdminDeletePlayer}
-            onBackToApp={() => setScreen(player.loggedIn ? 'play' : 'entry')}
+            onBackToApp={() => {
+              setAdminUnlocked(false);
+              setScreen(player.loggedIn ? 'play' : 'entry');
+            }}
+            onLock={() => {
+              setAdminUnlocked(false);
+              pushToast(
+                lang === 'ar' ? 'تم قفل الإعدادات بنجاح' : 'Settings locked',
+                'info'
+              );
+            }}
             onToast={pushToast}
           />
         )}
