@@ -461,6 +461,8 @@ export const GAMES: GameMeta[] = [
   },
 ];
 
+export const GAME_MUSIC_URL = './assets/aistudio/Powerful-Trap-_chosic.com__fdd1bc10.mp3';
+
 export const DEFAULT_ADMIN_CONFIG: AdminConfig = {
   appName: 'PLAY STORE',
   logoDataUrl: null,
@@ -472,6 +474,16 @@ export const DEFAULT_ADMIN_CONFIG: AdminConfig = {
   autoPlayMusic: true,
   tracks: [
     {
+      id: 'default-powerful-trap',
+      title: 'Powerful Trap (موسيقى الألعاب)',
+      sourceType: 'url',
+      src: GAME_MUSIC_URL,
+      gameId: 'all',
+      volume: 0.45,
+      loop: true,
+      enabled: true,
+    },
+    {
       id: 'default-market-breeze',
       title: 'نغمة التسوق الهادئة (مدمجة)',
       sourceType: 'synth',
@@ -479,7 +491,7 @@ export const DEFAULT_ADMIN_CONFIG: AdminConfig = {
       gameId: 'all',
       volume: 0.45,
       loop: true,
-      enabled: true,
+      enabled: false,
     },
   ],
   gameOverrides: {},

@@ -57,7 +57,16 @@ export function stopBackgroundMusic(): void {
 }
 
 export function playBackgroundTrack(track: AudioTrack): void {
-  if (currentTrackId === track.id) return;
+  if (currentTrackId === track.id) {
+    if (activeAudioEl && activeAudioEl.paused) {
+      activeAudioEl.volume = Math.max(0, Math.min(1, track.volume));
+      activeAudioEl.loop = track.loop;
+      activeAudioEl.play().catch(() => {
+        // Autoplay may wait for next user click.
+      });
+    }
+    return;
+  }
   stopBackgroundMusic();
   currentTrackId = track.id;
 
@@ -90,6 +99,7 @@ export function playBackgroundTrack(track: AudioTrack): void {
         const objectUrl = URL.createObjectURL(blob);
         activeObjectUrl = objectUrl;
         const audio = new Audio(objectUrl);
+        audio.preload = 'auto';
         audio.volume = Math.max(0, Math.min(1, track.volume));
         audio.loop = track.loop;
         activeAudioEl = audio;
@@ -105,6 +115,7 @@ export function playBackgroundTrack(track: AudioTrack): void {
 
   try {
     const audio = new Audio(track.src);
+    audio.preload = 'auto';
     audio.volume = Math.max(0, Math.min(1, track.volume));
     audio.loop = track.loop;
     activeAudioEl = audio;

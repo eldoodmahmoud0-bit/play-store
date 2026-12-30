@@ -46,8 +46,13 @@ import { AdminPasswordGate } from './components/AdminPasswordGate';
 const MAINTENANCE_MODE = false;
 
 const STATE_KEY = 'play_store_app_state_v2';
-const ADMIN_KEY = 'play_store_admin_config_v4';
-const PREV_ADMIN_KEYS = ['play_store_admin_config_v3', 'play_store_admin_config_v2'];
+const SOUND_MIGRATION_KEY = 'play_store_sound_default_v3';
+const ADMIN_KEY = 'play_store_admin_config_v5';
+const PREV_ADMIN_KEYS = [
+  'play_store_admin_config_v4',
+  'play_store_admin_config_v3',
+  'play_store_admin_config_v2',
+];
 const PLAYERS_KEY = 'play_store_players_v2';
 
 const DEFAULT_STATE: PlayerState = {
@@ -58,20 +63,50 @@ const DEFAULT_STATE: PlayerState = {
   doneQR: [],
   completedGames: {},
   lang: 'ar',
-  sound: false,
+  sound: true,
   loggedIn: false,
   welcomeNotif: true,
   activity: [],
 };
+
+function mergeQrItems(items: AdminConfig['qrItems']): AdminConfig['qrItems'] {
+  return items
+    .filter(
+      (item) =>
+        item &&
+        typeof item.code === 'string' &&
+        item.title &&
+        typeof item.title.ar === 'string' &&
+        item.clue &&
+        typeof item.clue.ar === 'string'
+    )
+    .map((item) => {
+      const def = DEFAULT_ADMIN_CONFIG.qrItems.find(
+        (d) => d.code.toUpperCase() === item.code.toUpperCase()
+      );
+      return def?.imagePath ? { ...item, imagePath: def.imagePath } : item;
+    });
+}
 
 function loadState(): PlayerState {
   try {
     const raw = window.localStorage.getItem(STATE_KEY);
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<PlayerState>;
+    const migratedSound = window.localStorage.getItem(SOUND_MIGRATION_KEY) === '1';
+    let nextSound = typeof parsed.sound === 'boolean' ? parsed.sound : true;
+    if (!migratedSound) {
+      nextSound = true;
+      try {
+        window.localStorage.setItem(SOUND_MIGRATION_KEY, '1');
+      } catch {
+        // ignore storage errors
+      }
+    }
     return {
       ...DEFAULT_STATE,
       ...parsed,
+      sound: nextSound,
       doneQR: Array.isArray(parsed.doneQR) ? parsed.doneQR : [],
       completedGames:
         parsed.completedGames && typeof parsed.completedGames === 'object'
@@ -103,33 +138,26 @@ function loadAdminConfig(): AdminConfig {
           parsed.gameOverrides && typeof parsed.gameOverrides === 'object'
             ? parsed.gameOverrides
             : {},
-        qrItems: Array.isArray(parsed.qrItems) && parsed.qrItems.length > 0
-          ? parsed.qrItems
-              .filter(
-                (item) =>
-                  item &&
-                  typeof item.code === 'string' &&
-                  item.title &&
-                  typeof item.title.ar === 'string' &&
-                  item.clue &&
-                  typeof item.clue.ar === 'string'
-              )
-              .map((item) => {
-                const def = DEFAULT_ADMIN_CONFIG.qrItems.find(
-                  (d) => d.code.toUpperCase() === item.code.toUpperCase()
-                );
-                return def?.imagePath ? { ...item, imagePath: def.imagePath } : item;
-              })
-          : DEFAULT_ADMIN_CONFIG.qrItems,
+        qrItems:
+          Array.isArray(parsed.qrItems) && parsed.qrItems.length > 0
+            ? mergeQrItems(parsed.qrItems)
+            : DEFAULT_ADMIN_CONFIG.qrItems,
       };
     }
 
-    // One-time migration: preserve custom logo, appName, tracks, and game overrides
-    // while refreshing the 18 official departments with their matching images.
+    // One-time migration: preserve custom logo, appName, game overrides, qrItems,
+    // and any custom tracks while activating the new Powerful Trap default track.
     for (const prevKey of PREV_ADMIN_KEYS) {
       const prevRaw = window.localStorage.getItem(prevKey);
       if (prevRaw) {
         const prev = JSON.parse(prevRaw) as Partial<AdminConfig>;
+        const prevTracks = Array.isArray(prev.tracks) ? prev.tracks : [];
+        const customTracks = prevTracks
+          .filter((t) => t && t.id !== 'default-powerful-trap')
+          .map((t) =>
+            t.id === 'default-market-breeze' ? { ...t, enabled: false } : t
+          );
+        const defaultMainTrack = DEFAULT_ADMIN_CONFIG.tracks[0];
         return {
           ...DEFAULT_ADMIN_CONFIG,
           appName: prev.appName || DEFAULT_ADMIN_CONFIG.appName,
@@ -139,16 +167,16 @@ function loadAdminConfig(): AdminConfig {
             typeof prev.requireBarcodeInBranch === 'boolean'
               ? prev.requireBarcodeInBranch
               : DEFAULT_ADMIN_CONFIG.requireBarcodeInBranch,
-          autoPlayMusic:
-            typeof prev.autoPlayMusic === 'boolean'
-              ? prev.autoPlayMusic
-              : DEFAULT_ADMIN_CONFIG.autoPlayMusic,
-          tracks: Array.isArray(prev.tracks) ? prev.tracks : DEFAULT_ADMIN_CONFIG.tracks,
+          autoPlayMusic: true,
+          tracks: [defaultMainTrack, ...customTracks],
           gameOverrides:
             prev.gameOverrides && typeof prev.gameOverrides === 'object'
               ? prev.gameOverrides
               : {},
-          qrItems: DEFAULT_ADMIN_CONFIG.qrItems,
+          qrItems:
+            Array.isArray(prev.qrItems) && prev.qrItems.length > 0
+              ? mergeQrItems(prev.qrItems)
+              : DEFAULT_ADMIN_CONFIG.qrItems,
         };
       }
     }
@@ -418,6 +446,18 @@ function PlayStoreFullApp() {
     [activeQrCodes, adminConfig.qrItems, player.doneQR, player.sound, lang, awardPoints, pushToast]
   );
 
+  const findTrackForGame = useCallback(
+    (gameId: GameId) => {
+      const enabled = (adminConfig.tracks ?? []).filter((t) => t.enabled);
+      return (
+        enabled.find((t) => t.gameId === gameId) ||
+        enabled.find((t) => t.gameId === 'all') ||
+        null
+      );
+    },
+    [adminConfig.tracks]
+  );
+
   const handleSelectGame = (game: GameMeta) => {
     playSound('click', player.sound);
     setScreen('play');
@@ -442,6 +482,10 @@ function PlayStoreFullApp() {
 
     setBarcodeGateForId(null);
     setActiveGameId(game.id);
+    if (adminConfig.autoPlayMusic && player.sound) {
+      const track = findTrackForGame(game.id);
+      if (track) playBackgroundTrack(track);
+    }
     window.setTimeout(() => {
       document.getElementById('active-game-stage')?.scrollIntoView({
         behavior: 'smooth',
@@ -919,6 +963,10 @@ function PlayStoreFullApp() {
                   const g = barcodeGame;
                   setBarcodeGateForId(null);
                   setActiveGameId(g.id);
+                  if (adminConfig.autoPlayMusic && player.sound) {
+                    const track = findTrackForGame(g.id);
+                    if (track) playBackgroundTrack(track);
+                  }
                 }}
                 onBack={() => setBarcodeGateForId(null)}
               />
